@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://3ilig7o4hmr1"]
+
+[ext_resource type="Script" uid="uid://ua8tvq7d0mlm" path="res://player.gd" id="1_wrvex"]
+[ext_resource type="Texture2D" uid="uid://dbwyixa04cfag" path="res://Mario_Sprites/Sprite-0012.png" id="2_obwv5"]
+[ext_resource type="Texture2D" uid="uid://bd6jmqu2gn6yq" path="res://Mario_Sprites/Sprite-0008.png" id="2_wv04r"]
+[ext_resource type="Texture2D" uid="uid://dns6euhws52jc" path="res://Mario_Sprites/Sprite-0003.png" id="3_fntcd"]
+[ext_resource type="Texture2D" uid="uid://dfaqp4m1n5lrt" path="res://Mario_Sprites/Sprite-0007.png" id="4_se746"]
+[ext_resource type="Texture2D" uid="uid://7k67xfa0t78a" path="res://Mario_Sprites/lauching.png" id="5_baxdt"]
+[ext_resource type="Texture2D" uid="uid://dbttoygblfq53" path="res://Mario_Sprites/Sprite-0005.png" id="5_w1vf2"]
+[ext_resource type="Texture2D" uid="uid://mvipuax7cm2o" path="res://Mario_Sprites/Sprite-0006.png" id="6_baxdt"]
+[ext_resource type="Texture2D" uid="uid://6bkxotlan8py" path="res://Mario_Sprites/Sprite-0009.png" id="7_npql3"]
+[ext_resource type="Texture2D" uid="uid://drds1deyk807a" path="res://Mario_Sprites/skiding.png" id="7_obwv5"]
+[ext_resource type="Texture2D" uid="uid://b1bglcd3g1ret" path="res://Mario_Sprites/Sprite-0010.png" id="8_6mls1"]
+[ext_resource type="Texture2D" uid="uid://ch0jh1hgvj2r5" path="res://Mario_Sprites/Sprite-0004.png" id="8_npql3"]
+[ext_resource type="Texture2D" uid="uid://1nueakud85ma" path="res://Mario_Sprites/Sprite-0011.png" id="9_egumw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_to501"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_obwv5")
+}],
+"loop": true,
+"name": &"ducking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wv04r")
+}],
+"loop": true,
+"name": &"falling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fntcd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_se746")
+}],
+"loop": true,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_baxdt")
+}],
+"loop": true,
+"name": &"lauching",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_obwv5")
+}],
+"loop": true,
+"name": &"skiding",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fntcd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_npql3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6mls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_egumw")
+}],
+"loop": true,
+"name": &"spinjumping",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_w1vf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_baxdt")
+}],
+"loop": true,
+"name": &"sprinting",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_npql3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fntcd")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm35b"]
+size = Vector2(14, 20)
+
+[node name="Mario" type="CharacterBody2D" unique_id=1181907796]
+collision_layer = 2
+script = ExtResource("1_wrvex")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105762608]
+sprite_frames = SubResource("SpriteFrames_to501")
+animation = &"walking"
+frame_progress = 0.024799762
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1287901551]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_bm35b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1687214538]
+offset = Vector2(16, -16)
+limit_bottom = 250
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 7.5

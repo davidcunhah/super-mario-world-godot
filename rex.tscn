@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bwfxuiqe2ff65"]
+
+[ext_resource type="Script" uid="uid://3fyq5qa5l1li" path="res://rex.gd" id="1_635b6"]
+[ext_resource type="Texture2D" uid="uid://bdle5to4d5i1s" path="res://sprite_2.png" id="2_6ropp"]
+[ext_resource type="Texture2D" uid="uid://cdjlka52ikfux" path="res://photos1.png" id="2_wwvfn"]
+[ext_resource type="Texture2D" uid="uid://cg2ang3eub70k" path="res://two1 (2).png" id="3_lpv7y"]
+[ext_resource type="Texture2D" uid="uid://cjci1diwa8ywm" path="res://sprite_0.png" id="4_6h0e3"]
+[ext_resource type="Texture2D" uid="uid://djf6brwqesqyd" path="res://sprite_1.png" id="5_6ropp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_to501"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6ropp")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wwvfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lpv7y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6h0e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6ropp")
+}],
+"loop": true,
+"name": &"squished",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm35b"]
+size = Vector2(18, 30.475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwvfn"]
+size = Vector2(18, 6.5)
+
+[node name="Rex" type="CharacterBody2D" unique_id=1181907796]
+collision_layer = 4
+script = ExtResource("1_635b6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105762608]
+sprite_frames = SubResource("SpriteFrames_to501")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1287901551]
+position = Vector2(0, 1.2374998)
+shape = SubResource("RectangleShape2D_bm35b")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=28484575]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=258915025]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_wwvfn")
+debug_color = Color(0.97656053, 0.09434339, 0.31368002, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
